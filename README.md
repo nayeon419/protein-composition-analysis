@@ -9,7 +9,7 @@
 - `protein_composition_project/results/hydrophobic_vs_hydrophilic.png`: 소수성 vs. 친수성 비율 비교 그래프
 - `protein_composition_project/data/sequence_notes.txt`: 4가지 비교 축별 표, 생물학적 경향 비교, 한계점 및 활용 방안
 - `protein_composition_project/ai_record.txt`: AI 사용 기록
-| 파일 / 경로 | 역할 | 비고 |
+| 파일 / 경로 | 역할 | 
 | :--- | :--- | :--- |
 | `protein_composition_project/tools.py` | 아미노산 조성 및 소수성·친수성·특수(`G/P`) 비율 계산 함수 | 분석 핵심 코드 |
 | `protein_composition_project/test_composition.py` | 계산 함수 및 서열 검증 코드 | 실행 확인용 |
