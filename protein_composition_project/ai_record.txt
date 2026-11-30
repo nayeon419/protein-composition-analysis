@@ -1,0 +1,10 @@
+<Ai 사용 기록>
+
+1. 해결하려던문제: 26개 단백질 서열의 길이와 소수성, 친수성, 특수(G/P) 비율을 계산하고 비교 축별 표와 그래프를 만든 뒤 해석, 정리함.
+2. AI에제공한입력과문맥: FASTA 파일에 넣을 단백질 목록, Python/Biopython/matplotlib 환경, 결과 표와 그래프 화면
+3. AI가제안한내용: FASTA에 넣을 단백질 서열 구성 추천, 분석·검증·시각화 코드 방향
+4. 채택한내용과이유: FASTA 구성 추천과 소수성·친수성·특수(G/P) 비율 계산, Glycophorin_A·mitochondrial_porin 등 전체 평균 비율과 구조/위치 차이 구분 해석을 채택함
+5. 거절한내용과이유: 전체 서열 비율만으로 기능이나 막관통 여부를 단정 짓는 과도한 일반화 표현은 사용하지 않음.
+6. 학생이직접수정한부분: ASTA 파일을 준비하고 서버에 matplotlib를 설치해 results/hydrophobic_vs_hydrophilic.png를 만들었으며 data/sequence_notes.txt에 표와 관찰·한계·활용 메모를 정리·저장함.
+7. 수행한테스트: test_composition.py와 plot_composition.py 실행으로 results/composition_summary.csv 및 results/hydrophobic_vs_hydrophilic.png 생성과 값이 일치한 다는 것을 확인함.
+8. 발견한오류와알려진 한계: plot_composition.py 처음 실행 시 matplotlib 미설치로 그래프가 안 만들어졌으나 설치 후 해결함. 전체 서열 비율만으로는 위치·3차 구조·도메인·발현 맥락을 알 수 없음.

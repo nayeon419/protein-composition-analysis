@@ -1,0 +1,106 @@
+<예상 결과 및 실습 계획>
+
+1. 친수성/수용성 경향 비교
+- P61626_Lysozyme_Homo_sapiens | 수용성 효소(가용성) | 예상: 수용성 환경과 연관되어 친수성/극성 잔기 비중이 비교적 높을지 확인
+- P02144_Myoglobin_Homo_sapiens | 근육 내 산소 저장 가용성 단백질 | 예상: 가용성 단백질이지만 헴 결합·내부 소수성 잔기도 함께 존재하는지 확인
+- P43652_Afamin_Homo_sapiens | 혈장/체액 관련 가용성 운반 단백질 | 예상: 수용성 환경에서 작용하는 단백질의 친수성·소수성 비율 확인
+- P15954_Cytochrome_c_Homo_sapiens | 미토콘드리아 전자전달 관련 단백질 | 예상: 가용성/막 연관 맥락에서의 조성 비율 확인
+- P23280_Carbonic_anhydrase_Homo_sapiens | 가용성 효소 | 예상: 세포질/적혈구 내 가용성 효소의 조성 비율 확인
+
+2. 막 단백질·소수성 구간 연관 비교
+- P02724_Glycophorin_A_Homo_sapiens | 적혈구 막관통 당단백질 | 예상: 막관통 영역 영향으로 소수성 잔기 비율이 상대적으로 높게 나타나는지 확인
+- P08100_Rhodopsin_Homo_sapiens | 7회 막관통 GPCR | 예상: 지질 이중층 관통 영역이 많아 소수성 비율이 높게 나타날지 확인
+- P29972_Aquaporin-1_Homo_sapiens | 물 통로 막단백질 | 예상: 막단백질이지만 물 이동 통로 특성이 비율에 어떻게 반영되는지 확인
+- P11166_Glucose_transporter_GLUT1_Homo_sapiens | 포도당 수송체 막단백질 | 예상: 막관통 도메인을 가진 수송체의 소수성/친수성 비율 확인
+- P21796_mitochondrial_porin_Homo_sapiens | 미토콘드리아 외막 포린(VDAC) | 예상: 막 관련 단백질의 조성 비율 경향 확인
+
+3. 생물종 비교 축 — 같은 계열 단백질의 종 간 비교
+- P00698_Lysozyme_Gallus_gallus | 닭 Lysozyme | 예상: 사람 Lysozyme과 서열·길이가 다를 수 있으나 조성 비율 경향은 얼마나 비슷한지 확인
+- P08905_Lysozyme_Mus_musculus | 마우스 Lysozyme | 예상: 사람·닭 Lysozyme과 조성 비율의 유사점과 차이점 비교
+- P04247_Myoglobin_Mus_musculus | 마우스 Myoglobin | 예상: 사람 Myoglobin과의 길이 및 조성 비율 차이 확인
+- P02192_Myoglobin_Bos_taurus | 소 Myoglobin | 예상: 다른 포유류 종 Myoglobin과의 조성 비율 비교
+- P17665_Cytochrome_c_Mus_musculus | 마우스 Cytochrome c | 예상: 사람 Cytochrome c와의 조성 비율 비교
+
+4. 한 종 안의 조직 맥락 비교 (Homo sapiens)
+- P02585_Troponin_C_Homo_sapiens | 근육 수축 조절 관련 단백질 | 예상: 한 종(인간) 내 다른 조직·기능 맥락 단백질들과의 조성 비율 차이 확인
+- P19429_Troponin_I_Homo_sapiens | 근육 트로포닌 복합체 관련 단백질 | 예상: 같은 근육 맥락 내에서도 Troponin C와 조성 비율이 어떻게 다른지 확인
+- P13645_Keratin,_type_I_cytoskeletal_10_Homo_sapiens | 상피/각질 조직 세포골격 단백질 | 예상: 상피·구조 맥락 단백질의 조성 비율 확인
+- P69905_Hemoglobin_subunit_alpha_Homo_sapiens | 혈액(적혈구) 산소 운반 소단위(alpha) | 예상: 혈액 맥락 단백질의 조성 비율 확인
+- P68871_Hemoglobin_subunit_beta_Homo_sapiens | 혈액(적혈구) 산소 운반 소단위(beta) | 예상: 같은 헤모글로빈이라도 alpha와 beta 소단위 간 차이 확인
+- P02042_Hemoglobin_subunit_delta_Homo_sapiens | 혈액 헤모글로빈 delta 소단위 | 예상: 동일 종 내 유사 계열 소단위 간 조성 비율 비교
+- P02100_Hemoglobin_subunit_epsilon_Homo_sapiens | 혈액 헤모글로빈 epsilon 소단위 | 예상: 동일 종 내 소단위 간 조성 비율 비교
+- P01308_Insulin_Homo_sapiens | 췌장 랑게르한스섬 내분비 호르몬 전구체 | 예상: 길이가 짧고 특수한 단백질의 조성 비율 확인
+- P04746_Pancreatic_amylase_Homo_sapiens | 췌장 소화 효소 | 예상: 분비/소화 효소의 조성 비율 확인
+- P02686_Myelin_basic_protein_Homo_sapiens | 신경계 수초 관련 단백질 | 예상: 신경 조직 맥락 단백질의 조성 비율 확인
+- P17600_Synapsin-1_Homo_sapiens | 신경계 시냅스 관련 단백질 | 예상: 신경 조직 맥락 단백질의 조성 비율 확인
+
+
+
+<실행 결과 요약 및 관찰 메모>
+- 총 26개 서열 검증 완료(test_composition.py 통과. 미확인 문자 없음).
+- 요약 결과(results/composition_summary.csv)에서 막단백질 중 Rhodopsin(소수성 0.5290), GLUT1(0.5041), Aquaporin-1(0.4870)은 소수성 비율이 높게 나타났으나 Glycophorin_A(소수성 0.3800, 친수성 0.4800)와 mitochondrial_porin(소수성 0.3675, 친수성 0.4809)은 전체 서열 기준 친수성 비율이 더 높음.
+- 종 간 비교(Lysozyme, Myoglobin, Cytochrome c)에서는 서열 길이와 전반적 조성 경향이 유사한 틀을 보이면서 세부 비율 차이가 나타남.
+- 조직·기능 맥락 비교에서는 Troponin_I(친수성 0.5476), Myelin_basic_protein(친수성 0.5395), Keratin_10(특수 G/P 0.2620), Synapsin-1(길이 705, 특수 G/P 0.2454) 등 기능·구조 특성에 따른 차이가 보임.
+
+<해석할 때의 한계점>
+- 아미노산 전체 조성 비율은 서열 전체의 평균값일 뿐 실제 막관통 구간 위치나 3차·4차 구조, 번역 후 수식이나 결합 인자, 조직 발현 맥락을 직접 반영하지 못한다.
+
+
+
+<비교 축별 분석 결과 표>
+
+1) 수용성·친수성 경향 및 주요 단백질
+- P61626_Lysozyme_Homo_sapiens | 길이: 148 | 소수성: 0.426 | 친수성: 0.412 | 특수(G/P): 0.101
+- P02144_Myoglobin_Homo_sapiens | 길이: 154 | 소수성: 0.383 | 친수성: 0.422 | 특수(G/P): 0.130
+- P43652_Afamin_Homo_sapiens | 길이: 599 | 소수성: 0.361 | 친수성: 0.487 | 특수(G/P): 0.073
+- P15954_Cytochrome_c_Homo_sapiens | 길이: 63 | 소수성: 0.429 | 친수성: 0.413 | 특수(G/P): 0.111
+- P23280_Carbonic_anhydrase_Homo_sapiens | 길이: 308 | 소수성: 0.399 | 친수성: 0.429 | 특수(G/P): 0.107
+- P01308_Insulin_Homo_sapiens | 길이: 110 | 소수성: 0.445 | 친수성: 0.318 | 특수(G/P): 0.164
+- P04746_Pancreatic_amylase_Homo_sapiens | 길이: 511 | 소수성: 0.391 | 친수성: 0.419 | 특수(G/P): 0.145
+
+2) 막 연관 단백질
+- P08100_Rhodopsin_Homo_sapiens | 길이: 348 | 소수성: 0.529 | 친수성: 0.307 | 특수(G/P): 0.121
+- P11166_Glucose_transporter_GLUT1_Homo_sapiens | 길이: 492 | 소수성: 0.504 | 친수성: 0.333 | 특수(G/P): 0.140
+- P29972_Aquaporin-1_Homo_sapiens | 길이: 269 | 소수성: 0.487 | 친수성: 0.353 | 특수(G/P): 0.126
+- P02724_Glycophorin_A_Homo_sapiens | 길이: 150 | 소수성: 0.380 | 친수성: 0.480 | 특수(G/P): 0.107
+- P21796_mitochondrial_porin_Homo_sapiens | 길이: 283 | 소수성: 0.367 | 친수성: 0.481 | 특수(G/P): 0.134
+
+3) 생물종 간 비교 (동일 계열 기준)
+- Lysozyme: 사람(148, 소수성 0.426, 친수성 0.412, G/P 0.101), 닭(147, 소수성 0.401, 친수성 0.422, G/P 0.109), 마우스(148, 소수성 0.412, 친수성 0.439, G/P 0.081)
+- Myoglobin: 사람(154, 소수성 0.383, 친수성 0.422, G/P 0.130), 마우스(154, 소수성 0.396, 친수성 0.435, G/P 0.117), 소(154, 소수성 0.422, 친수성 0.390, G/P 0.104)
+- Cytochrome c: 사람(63, 소수성 0.429, 친수성 0.413, G/P 0.111), 마우스(63, 소수성 0.444, 친수성 0.397, G/P 0.127)
+
+4) 한 종(Homo sapiens) 내 조직·기능 맥락 비교
+- P02585_Troponin_C_Homo_sapiens | 길이: 160 | 소수성: 0.381 | 친수성: 0.512 | 특수(G/P): 0.094
+- P19429_Troponin_I_Homo_sapiens | 길이: 210 | 소수성: 0.348 | 친수성: 0.548 | 특수(G/P): 0.081
+- P13645_Keratin,_type_I_cytoskeletal_10_Homo_sapiens | 길이: 584 | 소수성: 0.264 | 친수성: 0.454 | 특수(G/P): 0.262
+- P02686_Myelin_basic_protein_Homo_sapiens | 길이: 304 | 소수성: 0.247 | 친수성: 0.539 | 특수(G/P): 0.171
+- P17600_Synapsin-1_Homo_sapiens | 길이: 705 | 소수성: 0.316 | 친수성: 0.410 | 특수(G/P): 0.245
+- P69905_Hemoglobin_subunit_alpha_Homo_sapiens | 길이: 142 | 소수성: 0.465 | 친수성: 0.359 | 특수(G/P): 0.099
+- P68871_Hemoglobin_subunit_beta_Homo_sapiens | 길이: 147 | 소수성: 0.449 | 친수성: 0.340 | 특수(G/P): 0.136
+- P02042_Hemoglobin_subunit_delta_Homo_sapiens | 길이: 147 | 소수성: 0.449 | 친수성: 0.361 | 특수(G/P): 0.129
+- P02100_Hemoglobin_subunit_epsilon_Homo_sapiens | 길이: 147 | 소수성: 0.469 | 친수성: 0.374 | 특수(G/P): 0.102
+
+
+
+<기존 생물학적 경향과의 비교 및 예상과 달랐던 점>
+- 비슷한 점: Rhodopsin(소수성 0.529), GLUT1(0.504), Aquaporin-1(0.487)처럼 막관통 소수성 잔기가 많은 단백질은 소수성 비율이 높게 나타났고 Lysozyme·Myoglobin·Cytochrome c 계열은 종 간 길이와 전체 조성 경향이 유사한 틀을 유지함.
+- 달랐던 점: 막 관련 단백질로 분류한 Glycophorin_A(소수성 0.380, 친수성 0.480)와 mitochondrial_porin(소수성 0.367, 친수성 0.481)은 전체 서열 비율 기준으로는 친수성 비율이 더 높게 나옴. 막관통 부위가 전체 서열 중 일부에 국한되거나 구조/영역 차이가 있기 때문에 전체 평균 비율만으로는 단순 소수성 우위로 보이지 않을 수 있음.
+
+<한계점 및 추가로 필요한 정보>
+- 한계: 전체 서열의 아미노산 비율만으로는 어느 위치에 소수성·친수성 구간이 몰려 있는지, 실제 3차 구조나 도메인 배치가 어떤지 알 수 없음.
+- 추가적으로 필요한 요소: 서열 내 잔기 위치(예: 막관통 구간·루프 위치), 3차 구조 및 기능 도메인 정보, 번역 후 수식이나 조직·세포 내 국재화 맥락.
+
+
+
+<활용 방안 및 향후 확장>
+- 단백질 기능 및 막 연관성 탐색을 위한 1차 기초 조성 비교에 활용할 수 있음.
+- 향후 서열 위치, 도메인, 구조 정보와 결합하거나 더 다양한 생물종, 조직 서열 및 추가 물리화학적 지표로 확장가능.
+
+
+
+<그래프를 보고난 후 관찰 메모>
+- 소수성 막대(파란색) 우세: P08100_Rhodopsin에서 소수성 비율이 가장 높게 나타나며 P11166_Glucose와 P29972_Aquaporin-1 역시 소수성 비율이 친수성 비율보다 뚜렷하게 높음.
+- 친수성 막대(주황색) 우세: P19429_Troponin과 P02686_Myelin 등에서 친수성 비율이 높게 나타남.
+- 막 관련 항목 중 친수성 우세 사례: 막 관련 단백질인 P02724_Glycophorin과 P21796_mitochondrial은 전체 서열 기준 비율 그래프에서 친수성 막대(주황색)가 소수성 막대(파란색)보다 높게 표시됨.
+- 그래프 해석 한계: 서열 전체 길이 대비 비율만 보여주므로 서열 길이 차이, 잔기의 서열 내 위치, 3차 구조 및 도메인 정보는 별도로 확인해야 함.
