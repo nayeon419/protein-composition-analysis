@@ -2,14 +2,6 @@
 26개 단백질 FASTA 서열을 대상으로 서열 길이와 아미노산 조성(소수성 `AVILMFYW`, 친수성 `STNQDEKR`, 특수 `G/P` 비율)을 분석하고 비교 축별 표와 그래프로 정리한 프로젝트입니다.
 
 ## 프로젝트 구성
-- `protein_composition_project/tools.py`: 아미노산 조성 및 비율 계산 함수
-- `protein_composition_project/test_composition.py`: 계산 함수 검증 스크립트
-- `protein_composition_project/plot_composition.py`: 요약 CSV 및 소수성 vs. 친수성 비율 그래프 생성 스크립트
-- `protein_composition_project/results/composition_summary.csv`: 26개 서열 분석 요약표
-- `protein_composition_project/results/hydrophobic_vs_hydrophilic.png`: 소수성 vs. 친수성 비율 비교 그래프
-- `protein_composition_project/data/sequence_notes.txt`: 4가지 비교 축별 표, 생물학적 경향 비교, 한계점 및 활용 방안
-- `protein_composition_project/ai_record.txt`: AI 사용 기록
-- 
 | 파일 / 경로 | 역할 | 비고 |
 | :--- | :--- | :--- |
 | `protein_composition_project/tools.py` | 아미노산 조성 및 소수성·친수성·특수(`G/P`) 비율 계산 함수 | 분석 핵심 코드 |
