@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>단백질 아미노산 조성 비교 시연 (26개 서열)</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #182230;
+      --muted: #5b687a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --hydro: #0f766e;
+      --philic: #1d4ed8;
+      --gp: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .sub { color: var(--muted); margin: 0; font-size: 14px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); background: var(--accent-soft); }
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    h2 { margin: 0 0 12px; font-size: 18px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .callout {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fafcff;
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 700; background: #f8fafc; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .t-hydro { background: #ccfbf1; color: var(--hydro); }
+    .t-philic { background: #dbeafe; color: var(--philic); }
+    .t-gp { background: #fef3c7; color: var(--gp); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 12.5px;
+      line-height: 1.5;
+      margin: 10px 0 0;
+    }
+    .hidden { display: none; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">단백질 아미노산 조성 비교 프로젝트 · 시연 화면</div>
+      <h1>26개 단백질 서열 조성 분석 시연기</h1>
+      <p class="sub">소수성(AVILMFYW), 친수성(STNQDEKR), 특수(G/P) 잔기 비율을 비교하고 전체 평균 비율 해석의 한계를 살펴봅니다.</p>
+      <div class="toolbar">
+        <button id="btn-overview" class="active" onclick="showTab('overview')">1. 핵심 요약 & 막단백질 예외</button>
+        <button id="btn-table" onclick="showTab('table')">2. 단백질 검색 및 비교표</button>
+        <button id="btn-code" onclick="showTab('code')">3. 코드 알아보기 (tools.py / demo.py)</button>
+      </div>
+    </header>
+
+    <section id="tab-overview" class="card">
+      <h2>핵심 결론: 전체 평균 조성은 '1차 탐색 지표'</h2>
+      <p style="margin-top:0;">
+        막관통 구간은 원래 소수성 경향이 높지만, <strong>전체 서열 평균</strong>으로 보면 루프·말단·통로 부위나 서열 길이가 함께 섞여
+        <strong>Glycophorin A</strong>나 <strong>mitochondrial porin</strong>처럼 친수성 비율이 더 높게 나타나는 사례가 있습니다.
+      </p>
+      <div class="grid-2">
+        <div class="callout">
+          <strong>소수성 비율이 높게 나온 예</strong>
+          Rhodopsin (0.529), GLUT1 (0.504), Aquaporin-1 (0.487) 등 막 관련 서열에서 소수성 잔기 비중이 높게 관찰됩니다.
+        </div>
+        <div class="callout">
+          <strong>막 관련이지만 친수성 비율이 높은 예외</strong>
+          Glycophorin A (소수성 0.380 / 친수성 0.480), mitochondrial porin (소수성 0.367 / 친수성 0.481) — 전체 서열 평균 기준으로는 친수성 비중이 더 높습니다.
+        </div>
+        <div class="callout">
+          <strong>친수성·특수(G/P) 특징이 두드러진 예</strong>
+          Troponin I (친수성 0.548), Myelin basic protein (친수성 0.539), Keratin 10 (G/P 0.262), Synapsin-1 (길이 705, G/P 0.245) 등이 뚜렷한 차이를 보입니다.
+        </div>
+        <div class="callout">
+          <strong>왜 기능 단정이 어려운가?</strong>
+          1차 서열 전체 평균 비율만으로는 잔기의 위치, 실제 막관통 도메인 경계, 3차 구조, 조직 발현 맥락을 직접 알 수 없습니다.
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-table" class="card hidden">
+      <h2>단백질 키워드 조회 및 수치 비교</h2>
+      <div class="search-row">
+        <input id="search-input" type="text" placeholder="단백질 이름 또는 특징 검색 (예: Rhodopsin, Glycophorin, porin, Lysozyme)" oninput="renderTable()" />
+        <button onclick="resetSearch()">전체 보기</button>
+      </div>
+      <div class="chips">
+        <span class="chip" onclick="quickFilter('Rhodopsin')">Rhodopsin</span>
+        <span class="chip" onclick="quickFilter('GLUT1')">GLUT1</span>
+        <span class="chip" onclick="quickFilter('Aquaporin')">Aquaporin-1</span>
+        <span class="chip" onclick="quickFilter('Glycophorin')">Glycophorin A</span>
+        <span class="chip" onclick="quickFilter('porin')">mitochondrial porin</span>
+        <span class="chip" onclick="quickFilter('Lysozyme')">Lysozyme 계열</span>
+        <span class="chip" onclick="quickFilter('Troponin')">Troponin</span>
+        <span class="chip" onclick="quickFilter('Keratin')">Keratin / Synapsin</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>단백질 ID</th>
+              <th>비교 맥락</th>
+              <th>길이</th>
+              <th>소수성</th>
+              <th>친수성</th>
+              <th>특수(G/P)</th>
+            </tr>
+          </thead>
+          <tbody id="protein-tbody"></tbody>
+        </table>
+      </div>
+      <p class="note">※ 주요 비교 사례를 중심으로 정리한 시연용 데이터이며, 전체 26개 서열 원데이터는 <code>results/composition_summary.csv</code>에서 확인할 수 있습니다.</p>
+    </section>
+
+    <section id="tab-code" class="card hidden">
+      <h2>코드 알아보기: 어떻게 계산하고 시연할까?</h2>
+      <div class="toolbar" style="margin-top:0; margin-bottom:10px;">
+        <button id="code-btn-tools" class="active" onclick="switchCode('tools')">tools.py (비율 계산 핵심)</button>
+        <button id="code-btn-demo" onclick="switchCode('demo')">demo.py (터미널 시연 스크립트)</button>
+      </div>
+      <p id="code-desc" class="note" style="margin-top:0;">
+        서열 길이가 0일 때 나눗셈 오류를 막고, 소수성(AVILMFYW)·친수성(STNQDEKR)·특수(G/P) 비율과 미확인 문자를 계산합니다.
+      </p>
+      <pre id="code-box">def analyze_protein_sequence(seq: str, aa_info: dict) -> dict:
+    seq = seq.strip().upper()
+    length = len(seq)
+    if length == 0:
+        return {
+            "length": 0,
+            "hydrophobic_ratio": 0.0,
+            "hydrophilic_ratio": 0.0,
+            "special_ratio": 0.0,
+            "unknown_chars": [],
+        }
+
+    hydrophobic_set = set("AVILMFYW")
+    hydrophilic_set = set("STNQDEKR")
+    special_set = set("GP")
+    valid_set = set(aa_info.keys())
+
+    hydro_cnt = sum(1 for aa in seq if aa in hydrophobic_set)
+    philic_cnt = sum(1 for aa in seq if aa in hydrophilic_set)
+    special_cnt = sum(1 for aa in seq if aa in special_set)
+    unknown_chars = sorted({aa for aa in seq if aa not in valid_set})
+
+    return {
+        "length": length,
+        "hydrophobic_ratio": hydro_cnt / length,
+        "hydrophilic_ratio": philic_cnt / length,
+        "special_ratio": special_cnt / length,
+        "unknown_chars": unknown_chars,
+    }</pre>
+    </section>
+  </div>
+
+  <script>
+    const PROTEINS = [
+      { id: "P08100_Rhodopsin_Homo_sapiens", ctx: "막 연관 (소수성 높음)", len: 348, hydro: 0.529, philic: 0.307, gp: 0.164, badge: "hydro" },
+      { id: "P11166_GLUT1_Homo_sapiens", ctx: "막 연관 (소수성 높음)", len: 492, hydro: 0.504, philic: 0.333, gp: 0.163, badge: "hydro" },
+      { id: "P29972_Aquaporin-1_Homo_sapiens", ctx: "막 연관 (소수성 높음)", len: 271, hydro: 0.487, philic: 0.336, gp: 0.177, badge: "hydro" },
+      { id: "P02724_Glycophorin_A_Homo_sapiens", ctx: "막 관련 예외 (친수성 우세)", len: 150, hydro: 0.380, philic: 0.480, gp: 0.140, badge: "philic" },
+      { id: "P21796_mitochondrial_porin_Homo_sapiens", ctx: "막 관련 예외 (친수성 우세)", len: 283, hydro: 0.367, philic: 0.481, gp: 0.152, badge: "philic" },
+      { id: "P61626_Lysozyme_Homo_sapiens", ctx: "종 간 비교 (사람)", len: 148, hydro: 0.426, philic: 0.412, gp: 0.162, badge: "hydro" },
+      { id: "P00698_Lysozyme_Gallus_gallus", ctx: "종 간 비교 (닭)", len: 147, hydro: 0.401, philic: 0.422, gp: 0.177, badge: "philic" },
+      { id: "P29079_Lysozyme_Mus_musculus", ctx: "종 간 비교 (마우스)", len: 148, hydro: 0.412, philic: 0.439, gp: 0.149, badge: "philic" },
+      { id: "P19429_Troponin_I_Homo_sapiens", ctx: "조직·기능 맥락 (친수성 높음)", len: 210, hydro: 0.281, philic: 0.548, gp: 0.171, badge: "philic" },
+      { id: "P02686_Myelin_basic_protein_Homo_sapiens", ctx: "조직·기능 맥락 (친수성 높음)", len: 304, hydro: 0.247, philic: 0.539, gp: 0.214, badge: "philic" },
+      { id: "P04264_Keratin_10_Homo_sapiens", ctx: "조직·기능 맥락 (G/P 높음)", len: 584, hydro: 0.264, philic: 0.474, gp: 0.262, badge: "gp" },
+      { id: "P17600_Synapsin-1_Homo_sapiens", ctx: "조직·기능 맥락 (길이·G/P 특징)", len: 705, hydro: 0.316, philic: 0.439, gp: 0.245, badge: "gp" }
+    ];
+
+    const CODE_SNIPPETS = {
+      tools: {
+        desc: "서열 길이가 0일 때 나눗셈 오류를 막고, 소수성(AVILMFYW)·친수성(STNQDEKR)·특수(G/P) 비율과 미확인 문자를 계산합니다.",
+        code: `def analyze_protein_sequence(seq: str, aa_info: dict) -> dict:
+    seq = seq.strip().upper()
+    length = len(seq)
+    if length == 0:
+        return {
+            "length": 0,
+            "hydrophobic_ratio": 0.0,
+            "hydrophilic_ratio": 0.0,
+            "special_ratio": 0.0,
+            "unknown_chars": [],
+        }
+
+    hydrophobic_set = set("AVILMFYW")
+    hydrophilic_set = set("STNQDEKR")
+    special_set = set("GP")
+    valid_set = set(aa_info.keys())
+
+    hydro_cnt = sum(1 for aa in seq if aa in hydrophobic_set)
+    philic_cnt = sum(1 for aa in seq if aa in hydrophilic_set)
+    special_cnt = sum(1 for aa in seq if aa in special_set)
+    unknown_chars = sorted({aa for aa in seq if aa not in valid_set})
+
+    return {
+        "length": length,
+        "hydrophobic_ratio": hydro_cnt / length,
+        "hydrophilic_ratio": philic_cnt / length,
+        "special_ratio": special_cnt / length,
+        "unknown_chars": unknown_chars,
+    }`
+      },
+      demo: {
+        desc: "터미널에서 실행 시 26개 서열 요약을 출력하고, 단백질 키워드를 입력해 길이와 조성 비율을 바로 조회할 수 있게 합니다.",
+        code: `def search_protein(rows, keyword: str):
+    kw = keyword.strip().lower()
+    matches = [r for r in rows if kw in r["id"].lower()]
+    if not matches:
+        print(f"'{keyword}'와 일치하는 서열이 없습니다.")
+        return
+    for r in matches:
+        print(
+            f"{r['id']} | 길이: {r['length']} | 소수성: {r['hydrophobic']} | "
+            f"친수성: {r['hydrophilic']} | G/P: {r['special_gp']}"
+        )`
+      }
+    };
+
+    function showTab(tab) {
+      ["overview", "table", "code"].forEach((name) => {
+        document.getElementById("tab-" + name).classList.toggle("hidden", name !== tab);
+        document.getElementById("btn-" + name).classList.toggle("active", name === tab);
+      });
+      if (tab === "table") renderTable();
+    }
+
+    function quickFilter(kw) {
+      document.getElementById("search-input").value = kw;
+      renderTable();
+    }
+
+    function resetSearch() {
+      document.getElementById("search-input").value = "";
+      renderTable();
+    }
+
+    function renderTable() {
+      const kw = document.getElementById("search-input").value.trim().toLowerCase();
+      const filtered = PROTEINS.filter(
+        (p) => !kw || p.id.toLowerCase().includes(kw) || p.ctx.toLowerCase().includes(kw)
+      );
+      const tbody = document.getElementById("protein-tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6">일치하는 항목이 없습니다. 다른 키워드를 입력해 보세요.</td></tr>`;
+        return;
+      }
+      const tagClass = { hydro: "t-hydro", philic: "t-philic", gp: "t-gp" };
+      tbody.innerHTML = filtered
+        .map(
+          (p) => `
+          <tr>
+            <td><strong>${p.id}</strong></td>
+            <td><span class="tag ${tagClass[p.badge]}">${p.ctx}</span></td>
+            <td>${p.len}</td>
+            <td>${p.hydro.toFixed(3)}</td>
+            <td>${p.philic.toFixed(3)}</td>
+            <td>${p.gp.toFixed(3)}</td>
+          </tr>`
+        )
+        .join("");
+    }
+
+    function switchCode(key) {
+      document.getElementById("code-btn-tools").classList.toggle("active", key === "tools");
+      document.getElementById("code-btn-demo").classList.toggle("active", key === "demo");
+      document.getElementById("code-desc").textContent = CODE_SNIPPETS[key].desc;
+      document.getElementById("code-box").textContent = CODE_SNIPPETS[key].code;
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
