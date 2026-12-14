@@ -38,6 +38,7 @@
 1. `python3 test_composition.py` → 아미노산 조성 및 비율 계산 함수·데이터 검증 실행
 2. `python3 plot_composition.py` → `results/composition_summary.csv`(26개 서열 요약표) 및 `results/hydrophobic_vs_hydrophilic.png`(소수성 vs. 친수성 비율 그래프) 생성
 3. `data/sequence_notes.txt` 및 `ai_record.txt` → 4가지 비교 축별 표·관찰·한계·활용 메모와 AI 사용 기록 확인
+4. python3 demo.py → 26개 단백질 요약 및 특정 단백질 키워드 시연 조회
 
 ## 5. 실행 결과 및 검증
 - **결과 파일 생성 확인**: `results/composition_summary.csv`(26개 단백질 요약표) 및 `results/hydrophobic_vs_hydrophilic.png`(소수성 vs. 친수성 비율 그래프) 생성 완료
